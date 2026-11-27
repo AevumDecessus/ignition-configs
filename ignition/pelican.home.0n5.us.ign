@@ -1,0 +1,54 @@
+{
+  "ignition": {
+    "config": {
+      "merge": [
+        {
+          "compression": "gzip",
+          "source": "data:;base64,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"
+        },
+        {
+          "compression": "gzip",
+          "source": "data:;base64,H4sIAAAAAAAC/3SRQW6DMBBF95zC8joCqnSVbSu1F+iqiiIDX2FUbKMZQxVV3L2ykxJImhXyex/ZM/8nU0rT0VEg7/ROxbNSegTLGeht/pyXOlNq2sRsb0S+m2tyELDonfpMR3XBSR3ZD/3SJdr4+gusN0s2UgN/sGjIrIUlqdekNh1VjFtowTe/CuqBoWe0v1rdeotX4jheMRoufB+Ku3dpZyxi5GwOcdKV9i8ME/DuUyzwgJX9EPBbXMG97Jms4dOffXSDtOi69MiKXFEZaZd2oFjDtiyfLmxK3/1clZwkwC67chQedAVnqg7NP3OslpALeKR6XuviymzKfgMAAP//7hAcgU0CAAA="
+        },
+        {
+          "compression": "gzip",
+          "source": "data:;base64,H4sIAAAAAAAC/5SPwQrCMAyG732KkLNsk+0gexXxUNZQg7iUtNtF+u7SWqZXT6Xf//EneRkAZL9yYllxhvIHwJ00fgCO3dQNaADyqbgxiVpPX9Wx0pJEmSLOcK0QWlgFr7KFw2+QHc4wDsP5gLW+pcGme5nd71Z7Cal3sjxI8UfZIul/pU9xZe1pujSW63srp5ls3gEAAP//PXyNAgoBAAA="
+        },
+        {
+          "compression": "gzip",
+          "source": "data:;base64,H4sIAAAAAAAC/9SRQWr0MAyF9z6F8XrGCv8/q+wKvUUpxXUURxDbwZKni5K7F7vpTCn0AF0ZPT3r6UPvSmtDIZFQTmbUrdbaXLHwp2D+24sdjNJ6PzUvSy4u4N0604psRv3US33IvbU5WdoIQPEQs0x2gmE4zxRWFOtzms3p7vY5CSbh2+hD51yLb4FmEdl4BCjuzQaSpb5WxnL8sz5HeMBrjY/okbkyfHGdWxQFhugo9UVgw5W8S+YWtH/bJOap5V3+DepH8zc4Yq7Y6V4Ouq78Fbz+Prcbq119BAAA//+B30qXEwIAAA=="
+        },
+        {
+          "compression": "gzip",
+          "source": "data:;base64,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"
+        },
+        {
+          "compression": "gzip",
+          "source": "data:;base64,H4sIAAAAAAAC/3yRMWvDQAyFd/8K9ebELrRTwEvbDN0KaemQ83CxRSywdeakCzEl/72ckyYloZ0OSR9P756+MgBDWyYlz2YBqQYwOwxybJiH/DG/NxnAYZZYGUWxby5oZFIxC1hPJZza06j2rMjT1Kw/mLSy/IJSBxrSuvKVRV3XCQwYaGgxjCDY+yZ2aPnZczO5enPaLvckKmXhBy1+ECk2Tv4A767I8wLL6xWGHdVYWX4fByw9o7ReLS/3WK/UBS2LKKGQDfFZAeYEV5I30nlN3Y1KElEf6xb+cXTKobL86VixeRrLPnZK8ygYcnVhi2rZzC7JIrtNh+kKGiL+GrDrMcV9XjS/+JPjx82JPkxvlS6bHbLvAAAA//+IzNHlCQIAAA=="
+        }
+      ]
+    },
+    "version": "3.4.0"
+  },
+  "storage": {
+    "files": [
+      {
+        "path": "/etc/hostname",
+        "contents": {
+          "compression": "",
+          "source": "data:,pelican.home.0n5.us"
+        },
+        "mode": 420
+      },
+      {
+        "overwrite": false,
+        "path": "/etc/NetworkManager/system-connections/ethernet.nmconnection",
+        "contents": {
+          "compression": "gzip",
+          "source": "data:;base64,H4sIAAAAAAAC/1TNQQ6DIBCF4f2cpVLB2tQFJzEuJjAGEhgIg028fdNV7fJ9i/evrjCT67HwBtFb6oEaU4d+VvqtNdb3YwPPYvVilH6+lBmNmvSXBiFsLthQMqmRZ3UIZDyHHWOyOyYhyNRD8TYjH5gAvW8kov++5uVupttVNPjg6hCKdMZMtlKKDlldO58AAAD//2o/Ey/AAAAA"
+        },
+        "mode": 384
+      }
+    ]
+  }
+}

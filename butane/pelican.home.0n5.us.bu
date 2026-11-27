@@ -1,0 +1,32 @@
+variant: fcos
+version: 1.5.0
+ignition:
+  config:
+    merge:
+      - local: ./ignition/ucore/merge-ucore-physical.ign
+      - local: ./ignition/common/docker_user.ign
+      - local: ./ignition/mounts/docker/no_mount_home.ign
+      - local: ./ignition/motd/pelican.ign
+      - local: ./ignition/common/semodules/base.ign
+      - local: ./ignition/common/semodules/periphery.ign
+storage:
+  files:
+    - path: /etc/hostname
+      mode: 0644
+      contents:
+        inline: pelican.home.0n5.us
+    - path: /etc/NetworkManager/system-connections/ethernet.nmconnection
+      overwrite: false
+      mode: 0600
+      contents:
+        inline: |
+          [connection]
+          id=ethernet
+          type=ethernet
+          [ipv4]
+          dns=192.168.202.31
+          dns-search=home.0n5.us
+          may-fail=false
+          method=manual
+          address1=192.168.202.59/23,192.168.202.1
+          dhcp-hostname=pelican.home.0n5.us
