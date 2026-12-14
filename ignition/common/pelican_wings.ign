@@ -1,0 +1,49 @@
+{
+  "ignition": {
+    "version": "3.4.0"
+  },
+  "storage": {
+    "directories": [
+      {
+        "path": "/etc/pelican",
+        "mode": 493
+      },
+      {
+        "path": "/var/lib/pelican",
+        "mode": 493
+      },
+      {
+        "path": "/var/log/pelican",
+        "mode": 493
+      },
+      {
+        "path": "/tmp/pelican",
+        "mode": 493
+      }
+    ],
+    "files": [
+      {
+        "path": "/usr/local/bin/wings-update",
+        "contents": {
+          "compression": "gzip",
+          "source": "data:;base64,H4sIAAAAAAAC/3yRX2vbMBTF3/UpzrQwWoarrawbtLhsGWwE0lDShj6EEBT7OhaVJaM/Sba2333IcbPsZW/m3nN+91jn7RsRvRMrZQSZDVbS18xTQEbRolUtVVJpNpuOc16H0PpLIdYq1HF1VthGtKRVIY3YKrP2wpEm6ckLLQP5IEq7NdrKcr9eamXibimb8vMnzoajSc6709oWUncBOhln9ze3OR88DUeTlzNDW87Y99l0vPw2/XmXn2SVvxsjs+CD+5tbfspUhfkc2Q58MBxNOBaLK4SaDAMOtvf5Sfa7F5yySrHkKqLT4IOng2r+dfHCwQez6ZgfGD2+6u8d44GibmyJD18uLvp1N202R/r90W7uyAfrqLAG2Y/XuOfXoqSNMFFrPD8juEidmIrags/aUgYq8Qoh7Y/XaQzlIbUjWf5CbBEskiWJK8VI/+d59owH6Ywy60ukoqlMgKKm4vHQHh5SLYhdlCs8ErXKrEE75UP62HOv350zwDV/f531Yf+ZIfkCPqYS/gQAAP//9H+GAXsCAAA="
+        },
+        "mode": 493
+      }
+    ]
+  },
+  "systemd": {
+    "units": [
+      {
+        "contents": "[Unit]\nDescription=Download or update Pelican Wings binary\nAfter=network-online.target\nWants=network-online.target\nBefore=wings.service\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/wings-update\n\n[Install]\nWantedBy=multi-user.target\n",
+        "enabled": true,
+        "name": "wings-update.service"
+      },
+      {
+        "contents": "[Unit]\nDescription=Pelican Wings Daemon\nConditionPathExists=/etc/pelican/config.yml\nAfter=docker.service wings-update.service\nWants=wings-update.service\nRequires=docker.service\nPartOf=docker.service\n\n[Service]\nUser=root\nWorkingDirectory=/etc/pelican\nRuntimeDirectory=wings\nLimitNOFILE=4096\nPIDFile=/var/run/wings/daemon.pid\nExecStart=/usr/local/bin/wings\nRestart=on-failure\nStartLimitInterval=180\nStartLimitBurst=30\nRestartSec=5s\n\n[Install]\nWantedBy=multi-user.target\n",
+        "enabled": true,
+        "name": "wings.service"
+      }
+    ]
+  }
+}

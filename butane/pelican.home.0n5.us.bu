@@ -9,6 +9,7 @@ ignition:
       - local: ./ignition/motd/pelican.ign
       - local: ./ignition/common/semodules/base.ign
       - local: ./ignition/common/semodules/periphery.ign
+      - local: ./ignition/common/pelican_wings.ign
 storage:
   files:
     - path: /etc/hostname

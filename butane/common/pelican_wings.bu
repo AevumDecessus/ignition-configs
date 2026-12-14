@@ -1,0 +1,86 @@
+variant: fcos
+version: 1.5.0
+storage:
+  directories:
+    - path: /etc/pelican
+      mode: 0755
+    - path: /var/lib/pelican
+      mode: 0755
+    - path: /var/log/pelican
+      mode: 0755
+    - path: /tmp/pelican
+      mode: 0755
+  files:
+    - path: /usr/local/bin/wings-update
+      mode: 0755
+      contents:
+        inline: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          URL="https://github.com/pelican/wings/releases/latest/download/wings_linux_amd64"
+          BIN="/usr/local/bin/wings"
+          TMP="${BIN}.new"
+
+          CURL_ARGS=(-fsSL -o "$TMP")
+          if [[ -x "$BIN" ]]; then
+            CURL_ARGS+=(-z "$BIN")
+          fi
+
+          if curl "${CURL_ARGS[@]}" "$URL"; then
+            if [[ -f "$TMP" ]]; then
+              chmod 0755 "$TMP"
+              mv -f "$TMP" "$BIN"
+              restorecon -F "$BIN" 2>/dev/null || true
+              echo "Updated $BIN"
+            else
+              echo "$BIN is already up to date"
+            fi
+          elif [[ -x "$BIN" ]]; then
+            echo "Warning: failed to check/download Wings update; keeping existing $BIN" >&2
+            rm -f "$TMP"
+          else
+            rm -f "$TMP"
+            exit 1
+          fi
+systemd:
+  units:
+    - name: wings-update.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=Download or update Pelican Wings binary
+        After=network-online.target
+        Wants=network-online.target
+        Before=wings.service
+
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/local/bin/wings-update
+
+        [Install]
+        WantedBy=multi-user.target
+    - name: wings.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=Pelican Wings Daemon
+        ConditionPathExists=/etc/pelican/config.yml
+        After=docker.service wings-update.service
+        Wants=wings-update.service
+        Requires=docker.service
+        PartOf=docker.service
+
+        [Service]
+        User=root
+        WorkingDirectory=/etc/pelican
+        RuntimeDirectory=wings
+        LimitNOFILE=4096
+        PIDFile=/var/run/wings/daemon.pid
+        ExecStart=/usr/local/bin/wings
+        Restart=on-failure
+        StartLimitInterval=180
+        StartLimitBurst=30
+        RestartSec=5s
+
+        [Install]
+        WantedBy=multi-user.target
