@@ -11,6 +11,7 @@ systemd:
         What=truenas.home.0n5.us:/mnt/fastdata/docker/social
         Where=/var/opt/docker
         Type=nfs
+        Options=local_lock=all
         [Install]
         RequiredBy=docker.service
         WantedBy=multi-user.target
