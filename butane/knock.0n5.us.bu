@@ -13,3 +13,16 @@ storage:
       mode: 0644
       contents:
         inline: knock.0n5.us
+    - path: /etc/NetworkManager/system-connections/enp3s0f0np0.nmconnection
+      overwrite: false
+      mode: 0600
+      contents:
+        inline: |
+          [connection]
+          id=enp3s0f0np0
+          type=ethernet
+          interface-name=enp3s0f0np0
+          [ipv4]
+          may-fail=false
+          method=auto
+          dhcp-hostname=knock.0n5.us
