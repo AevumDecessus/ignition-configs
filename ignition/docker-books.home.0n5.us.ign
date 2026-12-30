@@ -32,10 +32,6 @@
         },
         {
           "compression": "gzip",
-          "source": "data:;base64,H4sIAAAAAAAC/0xQTUsDMRC9768IObfZgnop5OLNgwii9LBbZLo7bcNmJ2tmslKk/12SVuspvI8M773vSintDuTEBdJrlbFSesbIF0LfmXuz0pVS50X28okFx/5mTeSE9Vo1BaorXaQukCAVVTfv5GTb0it+JheRLaF8hTgYgXhAaal5DomyY3MEsRITErA5hhHNih5M4nU9ktR7YOlBoO5DN2CsdyEMnD9hRFvPEOswyS/7dprQ0p5beplyQbY+dOA/fOgGC9631DwRC3h/S9Y/nuzltmGMs+uwpQ2QFGFMXtwyMca/3HpxK4wEO495nJz/n0AwYl5hhrgMkyxLPjPmxvrqOpd3m4euztVPAAAA//9WdmkQmAEAAA=="
-        },
-        {
-          "compression": "gzip",
           "source": "data:;base64,H4sIAAAAAAAC/9SRwU7DMAyG732KKOctrmCn3pB4C4RQl7qpxRJPsTMOqO+OEsqGkHiAnSL//uPfn/zZGWMpJFLiZAdTa2PsBbN8C/bRHVxvO2PWXfWKch4D3qwznVDsYF5aaTa5tc6jLnUEoHqIrJOboO/3M4UTqvOcZru7uT0nxaRyHb3pwiX7GmgX1bMMAHn8cIF0KccimLd/znOEJ7yU+IweRYrAD9e+RlEQiCOltggcmd/FXmPWX3tEnmra4aHv/jT/QyORgo3tbWNryn3Atfe13rdbu68AAAD//zFQ20kPAgAA"
         },
         {

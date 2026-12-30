@@ -10,7 +10,6 @@ ignition:
       - local: ./ignition/mounts/booklore.ign
       - local: ./ignition/mounts/calibre.ign
       - local: ./ignition/mounts/downloads.ign
-      - local: ./ignition/mounts/docker/books.ign
       - local: ./ignition/motd/books.ign
       - local: ./ignition/mounts/zfs/booksdata-zpool.ign
       - local: ./ignition/common/docker_user_books.ign
