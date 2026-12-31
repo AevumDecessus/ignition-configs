@@ -26,3 +26,13 @@ storage:
           may-fail=false
           method=auto
           dhcp-hostname=knock.0n5.us
+    - path: /var/home/fixer/.ssh/authorized_keys.d/semaphore
+      mode: 0400
+      overwrite: true
+      user:
+        name: fixer
+      group:
+        name: fixer
+      contents:
+        inline: |
+          ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAEAQDGsbBLsd2qLRQsTpYYosuWoPKnI+Pa3gZvh9Ktkigt8T1qRVKJsfzk/Mk93TaY9BVOnIH72YxoBgKXNKHbs8nO4YvQwGpXDliCzQBHWONDtWeQ8iQ6pC3dj4F0zRkkgRNixtMQcnCrNQQTOkXdGKsjotNeZGkZ8K9lbcMjFOadrVPDopcy956Jd8N1diF9fuJ0hwRXyZfrkB1OAGuF/eD/+7a/ITWiBFy8rfGftZbiVt8WIhwhDc/huCVeASNWGEuI/J10MA3AW22OcQXfa6lF63ZFl0Qcxec4DAuZOmd7NR7cIv+skmNSnpmqMVVO8gjBF6xm5F1O96CLcDxPKwFIK6LWi90Z96srbNNn5bvgPA+JCFR2ifOsabO30ftxka+ioldp/IEgvZoCSpZ6dfVGF2spq/zGKNWAmzeWiDjoJjPNKtg9kcWGZZHkMoC25onR8jVW0p68nLky8KwPyzrPRaMvh5CsB10Yy1a+tmbfWU5J3bn+EzrhxJk3d3OcJF0JAHR9yDK+TGo8psLlRFHrEYxYGw6vr6SxA0WPZls3wnoUvn8V/wRW8q0QerFTlsqdpVZEoK8bZQEDnzn2U4CTtvEmdBG7hKZXMo2IQjXZX62phr2qtrSI/qsUXcfKvMzejxACMPW8HouaE4ykbEGXOh1q3h3ldRZmiv3uqEscme9F6nP3+5LbNQfj1s/pbxB1wjxSrFf7Xz3ByAE72QLkPQuPoHmuKQPd8fhV0OWHguplqXRB9I1GwihrrNatZHMIRQp2dN6Mh9HwHU7yIZHLkaL4kdeQBZtOo6UnR6HBvU/G3p+lC51JEV9tgidc4INgsVxqiqXD/jYPf8wtgkDM6xf3X8gnqRnMrmz7UaSu83SJyQGTlgctv7NvtoAdnEFxNmLwDTekDwtcwQFdpX3Ym3k2SQ2FeGbbYdt3XOipEn2NWBN1BMU0ykuk0hl4pvBjFqCxRdHy1v0H7XXbHfOSyXMyV8spvIgKwCq6bv4PQ3aB71NWeNeNKOa9pLSNf7NcqpFZMtZeJFSPOQe7BnJufVVTcezlcAuWeuWdVuS1NZIDlnLJD2O8JeocSiKrSLjgfWI3/df7sqUVgfts1YX4AYv4oM4CQ2Z1rupUdsrJzv/OzlaTFqMCJpLWKxwHo9a/1lIc3vN6kd8v6nZZahXNBfrbbgBL6PYmM0fwP48BH6acCgA3ZveYGVxravzIjGUNIgtVU4fYO8rUXsPPgZPoesXyD1QXyqjtth1EOydwzPHaY+/Tp7BAaZeE6ADxkAs6P5UwLgJpNj3MASxJvemVc1tKSKeMl90AHbfQ+GKkXaIpm1RrhGYksKVfqW2XB3GRSyTDE5fD2iwU4Dki7yrD fixer@knock.0n5.us
